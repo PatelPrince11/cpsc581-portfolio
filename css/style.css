@@ -786,3 +786,4 @@ pre.code code { background: none; padding: 0; }
   .pjs { padding-left: 12px; gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) { .pj, .brand .mono, .pj::after { transition: none; } }
+@media (max-width: 480px) { .hero-actions { gap: 8px; } .hero-actions .btn { padding-inline: 14px; font-size: .9375rem; } }
