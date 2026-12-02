@@ -193,7 +193,7 @@ section.alt { background: var(--bg-alt); }
 .section-head { max-width: 760px; margin-bottom: clamp(32px, 5vw, 56px); }
 
 /* ---------- Hero ------------------------------------------------------------ */
-.hero { padding-top: clamp(40px, 7vw, 88px); padding-bottom: 0; }
+.hero { padding-top: clamp(16px, 2.5vw, 36px); padding-bottom: 0; }
 .hero .lead { max-width: 540px; margin-top: 22px; }
 .hero .name {
   font-family: var(--serif); font-weight: 400; margin: 0;
