@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=15">
+  <link rel="stylesheet" href="css/style.css?v=17">
   <script>
     // Pick the theme before first paint: saved choice, else the system setting.
     (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) {}
@@ -33,7 +33,7 @@
       </ul>
       <div class="menu-wrap">
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-haspopup="true" aria-label="Menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5.5h12M3 12.5h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
-        <div class="menu" id="menu"><div class="menu-sections"><a href="index.html#work">All work</a><a href="index.html#philosophy">Philosophy</a><a href="index.html#growth">Growth</a><a href="index.html#about">About</a><a href="index.html#ai">AI use</a></div></div>
+        <div class="menu" id="menu"><div class="menu-sections"><a href="project-1.html"><span class="n1">1</span> A Family of Buttons</a><a href="project-2.html"><span class="n1">2</span> TiltTwin</a><a href="project-3.html"><span class="n1">3</span> ShareTurn</a><a href="index.html#philosophy">Philosophy</a><a href="index.html#growth">Growth</a><a href="index.html#about">About</a><a href="index.html#ai">AI use</a></div></div>
       </div>
       <button class="theme-toggle" type="button" aria-label="Switch theme">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -58,6 +58,12 @@
           <div><dt>Methods</dt><dd>10-ideas sketching, criteria matrix, storyboard, two wireframe versions, unit tests, real-device tests, pilot study</dd></div>
           <div><dt>Tools</dt><dd>React, Three.js, Firebase Realtime Database, Vercel, Claude, ChatGPT</dd></div>
         </dl>
+        <div class="glance" role="group" aria-label="At a glance">
+          <div><h2>Outcome</h2><p>A working phone-tilt teaching tool. In a pilot of 3 people on phones, 9 of 9 tasks were completed, mean 3.8 s.</p></div>
+          <div><h2>My part</h2><p>V2 implementation, the real-device tests, the pilot study and the change it led to.</p></div>
+          <div><h2>What I learned</h2><p>Test the wording on a real device. A hint passed every unit test and still failed in my hand.</p></div>
+        </div>
+
 
         <div class="device">
           <div class="bar">
@@ -98,8 +104,8 @@
           <section class="chapter" id="brief">
             <p class="eyebrow">01 · The brief</p>
             <h2>Teach with <em>your hands.</em></h2>
-            <p>One person has a skill and another needs it, and they aren't in the same room. The brief asked us to move that expertise across through embodied input and output, so the body does part of the communicating. A video call or a shared screen couldn't be the core of the idea.</p>
-            <p>We picked 3D rotation in CAD. Beginners in Blender or Fusion struggle with it because the mouse mapping is abstract: which axis is this drag turning, and which way? An expert can't easily say it in words either.</p>
+            <p>One person has a skill and another needs it, but they aren't in the same room. The brief asked us to move that expertise across through embodied input and output, so the body does part of the communicating. A video call or shared screen couldn't be the core idea.</p>
+            <p>We picked 3D rotation in CAD. Beginners in Blender or Fusion struggle with it because the mouse mapping is abstract, and an expert can't easily explain it in words.</p>
             <div class="callout">
               <strong>The setup</strong>
               <p>One expert on a laptop, one beginner on a phone, remote and live, joined by a 4-letter room code.</p>
@@ -151,7 +157,7 @@
             </div>
             <p class="small muted">Columns: embodied input, embodied output, conveys CAD skill, feasible in 2 weeks, reliable live demo. Scores run from 1 (weak) to 3 (strong). They are our own design judgments, not measured results.</p>
 
-            <p>The physical-proxy idea (#5) scored high on embodiment, but it needs tracking hardware or computer vision, and we couldn't make that reliable in two weeks. Then we noticed that a phone already has orientation sensors. The phone itself could be the proxy.</p>
+            <p>The physical-proxy idea (#5) scored high on embodiment but needs tracking hardware or computer vision we couldn't make reliable in two weeks. Then we noticed a phone already has orientation sensors, so the phone itself could be the proxy.</p>
             <div class="callout">
               <strong>Decision</strong>
               <p>Merge #2 (turn something physical), #7 (rotate until it's right) and #10 (the expert sets the lesson) into TiltTwin. We gave up extrude and scale so we could make one interaction, rotation, work well. That also leaves a clean comparison with mouse rotation for later.</p>
@@ -174,7 +180,7 @@
               </figure>
             </div>
             <h3 style="margin-top:36px">Why the ghost went</h3>
-            <p>On a phone-sized screen, two overlapping see-through L-brackets are hard to read. You can't tell which edges belong to which part, and near the target the two shapes blur into one. It also invites matching shapes by eye, when we wanted the beginner to learn which axis and which direction. We replaced it with three cues, one per question:</p>
+            <p>On a phone-sized screen, two overlapping see-through L-brackets are hard to read, and near the target they blur into one. The ghost also invites matching shapes by eye, when we wanted the beginner to learn which axis and which direction. We replaced it with three cues, one per question:</p>
             <div class="spec">
               <div class="k">Where should it end up?</div><div class="v">→ A small window with the <strong>expert's demonstration</strong>, looping from 0° to the target.</div>
               <div class="k">Which way do I turn?</div><div class="v">→ A coloured <strong>arc arrow</strong> around the lesson's axis, from the current angle to the target.</div>
@@ -205,29 +211,27 @@
                 <figcaption>Wireframes v2: a live angle on the model, "30° / 45°", visible to both people.</figcaption>
               </figure>
             </div>
-            <p>The change between v1 and v2 mattered most. A live "30° / 45°" gives the expert something exact to correct ("15° more") and gives the beginner an exact goal. v2 also makes turning the phone the input, in place of on-screen controls.</p>
+            <p>The key change was a live "30° / 45°" shown to both people. It gives the expert something exact to correct ("15° more") and the beginner an exact goal, and it makes turning the phone the input.</p>
           </section>
 
           <!-- ===== BUILD ===== -->
           <section class="chapter" id="build">
             <p class="eyebrow">06 · Build</p>
             <h2>Baseline first, <em>then the real thing.</em></h2>
-            <p>Kevin built v1, a mouse-drag baseline with an 8-way arrow pad, in a single browser tab. It taught us three things we turned into requirements for v2: free two-axis rotation is hard to put into words, feedback should be continuous instead of waiting for a "Check Angle" button, and the two roles need to be on two real devices.</p>
+            <p>Kevin built v1, a mouse-drag baseline in a single browser tab. It gave us three requirements for v2: free two-axis rotation is hard to put into words, feedback should be continuous, and the two roles need two real devices.</p>
             <figure class="reveal" style="max-width:640px;margin:24px 0">
               <button class="fig" type="button"><img src="assets/p2/v1-expert-baseline.jpg" alt="The v1 expert workspace: a 3D part with free two-axis rotation by mouse drag or an arrow pad, and a Save Angle button." loading="lazy"></button>
               <figcaption>v1: free rotation by mouse. Hard to instruct, and no feedback until you press a button.</figcaption>
             </figure>
 
             <p>v2 added phone tilt with calibration, live sync over Firebase and a Vercel deploy. These were the decisions that shaped it:</p>
-            <div class="grid two" style="margin-top:20px">
+            <details class="more"><summary>The design decisions, one by one</summary><div class="grid two" style="margin-top:20px">
               <div class="card reveal"><h4>The phone is the part</h4><p class="muted small">Turning the phone turns the model the same way. The hand learns the rotation as well as the eye. We considered on-screen arrows (that was v1) and full three-axis matching, which is too hard to judge against one target.</p></div>
               <div class="card reveal"><h4>One axis per lesson</h4><p class="muted small">Hands wobble. We measure only the turn around the lesson's axis (a swing-twist split of the phone's rotation), so the sideways wobble doesn't make the feedback jitter. Euler angles would have hit gimbal lock when the phone is upright.</p></div>
-              <div class="card reveal"><h4>Calibration</h4><p class="muted small">The pose you're holding when a lesson arrives becomes 0°. Everyone holds a phone differently, and the compass drifts indoors, so a relative zero beats "hold it exactly like this".</p></div>
               <div class="card reveal"><h4>Hints in body terms</h4><p class="muted small">"Tilt the top toward you", not "X+". That turns CAD axis language into something a hand can do. (Testing later showed this is harder than it sounds. See the Y-axis hint below.)</p></div>
-              <div class="card reveal"><h4>Four feedback channels</h4><p class="muted small">Colour, number, arrow, and sound with vibration. A beginner's eyes are on the part, so redundant cues help, and a buzz confirms success without looking.</p></div>
               <div class="card reveal"><h4>A drag fallback, on purpose</h4><p class="muted small">Phones and laptops without motion sensors can still do the lessons by dragging. It also gave us the mouse condition for a later comparison.</p></div>
-            </div>
-            <p style="margin-top:24px">Rooms use a 4-letter code in Firebase Realtime Database, which syncs in under a second with no server of our own. The codes skip look-alike characters (no 0/O or 1/I). We rejected WebRTC because it fails behind some networks, which was too risky for a live demo. A match counts when the part stays within 8° of the target for 0.8 seconds, so passing through the target doesn't count as finishing.</p>
+            </div></details>
+            <p style="margin-top:24px">Rooms use a 4-letter code in Firebase Realtime Database, which syncs in under a second with no server of our own. We rejected WebRTC because it fails behind some networks, which was too risky for a live demo. A match counts when the part stays within 8° of the target for 0.8 seconds, so passing through it doesn't count.</p>
 
             <div class="shots">
               <figure class="wide reveal">
@@ -271,21 +275,21 @@
               <figure class="reveal"><button class="fig" type="button"><img src="assets/p2/v3-part-gear.jpg" alt="Gear with its pin hole sliding onto a pin." loading="lazy"></button><figcaption>Gear: pin hole onto the pin (Z axis).</figcaption></figure>
               <figure class="reveal"><button class="fig" type="button"><img src="assets/p2/v3-part-wrench.jpg" alt="Wrench with its jaws fitting onto a nut." loading="lazy"></button><figcaption>Wrench: jaws onto the nut (−90° about Y).</figcaption></figure>
             </div>
-            <p>Each part has a hole, an outlet or jaws, and a solid mating part sits where that feature will be at the target. That keeps the earlier decision to drop the transparent overlay, and it turns an abstract angle into a physical goal. The success moment becomes "it clicks into place". A unit test checks that no feature sits on an axis line, because rotating about that axis would never visibly move it.</p>
-            <p><strong>Hot/cold.</strong> While a lesson is active the phone ticks. The ticks speed up (from about 1 to 9 a second) and rise in pitch as the part gets closer, and stop when it fits. Android also vibrates on each tick. iPhone Safari can't vibrate, so we use the light haptic iOS 18 and later gives when a native switch control is toggled. That behaviour is undocumented, so sound is the dependable channel.</p>
+            <p>Each part has a hole, outlet or jaws, and a solid mating part sits where that feature will be at the target. That keeps the decision to drop the overlay and turns an abstract angle into a physical goal: "it clicks into place".</p>
+            <p><strong>Hot/cold.</strong> The phone ticks while a lesson is active, faster (about 1 to 9 a second) and higher in pitch as the part gets closer. Android also vibrates. iPhone Safari can't vibrate, so we use the light haptic iOS 18 gives when a native switch is toggled. That is undocumented, so sound is the dependable channel.</p>
           </section>
 
           <!-- ===== TESTING ===== -->
           <section class="chapter" id="testing">
             <p class="eyebrow">08 · Testing</p>
             <h2>What a real hand <em>found.</em></h2>
-            <p>I tested in three layers: unit tests on the sensor maths, a real iPhone, then a small pilot with three people.</p>
+            <p>I tested in three layers: unit tests on the sensor maths, a real iPhone, then a pilot with three people.</p>
 
             <h3>Unit tests, then a real phone</h3>
             <p>Seven tests check the sensor sign on all three axes, with the phone held in portrait and in both landscape directions. They all passed. Then on October 20 I ran the deployed app with an iPhone as the beginner, and the Y-axis lesson failed.</p>
             <ol class="prompts">
               <li><div><p class="said">Observed</p><p class="did">The X and Z lessons went as planned (8.1 s and 4.2 s in the session log). On Y, I moved the phone the opposite way from the one the hint meant.</p></div></li>
-              <li><div><p class="said">Diagnosed</p><p class="did">I suspected the maths first. I simulated each hold, made each hint's motion and checked the sign. It was right in all three. The wording was the problem: "turn the phone to the left" can mean the phone turns left, or the screen turns to face left. The X and Z hints can only be read one way, which is why only Y failed.</p></div></li>
+              <li><div><p class="said">Diagnosed</p><p class="did">I suspected the maths first, but the signs were right in all three holds. The wording was the problem: "turn the phone to the left" can mean the phone turns left, or the screen turns to face left. The X and Z hints can only be read one way, so only Y failed.</p></div></li>
               <li><div><p class="said">Changed</p><p class="did">The hint now names a physical edge: "Swing the right edge of the phone away from you" (and "toward you" for negative angles).</p></div></li>
               <li><div><p class="said">Re-tested</p><p class="did">Same iPhone, same day. X, Y and Z all moved the expected way. A second session that day checked all four parts and the hot/cold sound.</p></div></li>
             </ol>
@@ -293,10 +297,10 @@
               <strong>The lesson</strong>
               <p>Describe an embodied motion by a landmark on the device, not by a direction word whose meaning depends on how you're looking at it.</p>
             </div>
-            <p>On October 21, Kevin tested an iPad as the expert and a phone as the beginner, both in Safari. The two connected, the part moved the expected way and messages crossed. This shows the interaction works on the devices we tried. It doesn't show it works on every phone.</p>
+            <p>On October 21, Kevin tested an iPad as the expert and a phone as the beginner, both in Safari. They connected and the part moved the expected way. That shows it works on the devices we tried, not on every phone.</p>
 
             <h3 style="margin-top:44px">Pilot study (n = 3)</h3>
-            <p>Three participants each joined their own session on their phone and did three rotation tasks by turning it. A team member played the expert. Tasks covered all four parts, all three axes, and 45° and 90° turns in both directions. The expert's session log records time automatically, from the moment the instruction arrives to the first time the part is held on target.</p>
+            <p>Three participants each joined their own session on their phone and did three rotation tasks by turning it. A team member played the expert. Tasks covered all four parts, all three axes, and 45° and 90° turns in both directions. Time comes from the expert's session log, from the instruction arriving to the first time the part is held on target.</p>
             <div class="matrix-wrap reveal">
               <table class="matrix">
                 <thead><tr><th scope="col"></th><th scope="col">Task 1</th><th scope="col">Task 2</th><th scope="col">Task 3</th><th scope="col">Mean</th></tr></thead>
@@ -313,17 +317,17 @@
               <figure class="reveal"><button class="fig" type="button"><img src="assets/p2/pilot-p2.jpg" alt="Expert-screen session log for participant 2." loading="lazy"></button><figcaption>P2's session log</figcaption></figure>
               <figure class="reveal"><button class="fig" type="button"><img src="assets/p2/pilot-p3.jpg" alt="Expert-screen session log for participant 3." loading="lazy"></button><figcaption>P3's session log</figcaption></figure>
             </div>
-            <p>Everyone finished every task. That includes the Y lessons that had failed before the rewording. Mean times were close across axes (X 3.9 s, Y 3.8 s, Z 3.8 s), so no axis stood out as harder. P1 and P2 were slowest on their first task (6.5 s and 5.1 s) and averaged 3.1 s afterward. That might be a warm-up effect, but with three people we can't separate it from task difficulty.</p>
+            <p>Everyone finished every task. That includes the Y lessons that had failed before the rewording. Mean times were close across axes (X 3.9 s, Y 3.8 s, Z 3.8 s). P1 and P2 were slowest on their first task, which might be a warm-up effect, but three people can't separate that from task difficulty.</p>
 
             <h3>The part kept moving after "Fits!"</h3>
-            <p>In all three sessions the expert's live readout had drifted far from the target after the success message: −119° on a −45° task, −23° on a +90° task, −37° on a −90° task. The likely cause is that people relaxed or lowered the phone once they felt done, and the expert's mirror kept following. To the expert, that looks like an error sitting next to a check mark.</p>
+            <p>In all three sessions the expert's readout had drifted far from the target after "Fits!": −119° on a −45° task, −23° on a +90° task, −37° on a −90° task. People likely relaxed the phone once they felt done, and the mirror kept following. To the expert, that looks like an error next to a check mark.</p>
             <div class="callout">
               <strong>Change after the pilot</strong>
-              <p>Once the part fits, it stays snapped to the target on both screens until the next instruction arrives. I checked it by fitting a part, then turning the phone 150° away. Both screens held at the target, and the next instruction released the part back to live tracking.</p>
+              <p>Once the part fits, it stays snapped to the target on both screens until the next instruction arrives. I checked it by turning the phone 150° away after a fit: both screens held, and the next instruction released the part.</p>
             </div>
 
             <h4 style="margin-top:32px">What this doesn't show</h4>
-            <p>Three people, no mouse condition, and I didn't record wrong-direction starts or ratings. It shows beginners can complete the tasks in about 4 seconds on every axis. It doesn't show that tilt is faster, easier or better for learning than a mouse. We designed a within-subjects comparison to test that (drag against tilt, counterbalanced order, measuring time, wrong-direction starts, corrections and a 1–5 understanding rating), but we haven't run it.</p>
+            <p>Three people, no mouse condition, and I didn't record wrong-direction starts or ratings. It shows beginners can complete the tasks in about 4 seconds on every axis, not that tilt beats a mouse. We designed a within-subjects comparison for that (drag against tilt, counterbalanced) but haven't run it.</p>
           </section>
 
           <!-- ===== CONTRIBUTION ===== -->
@@ -361,17 +365,15 @@
             <p class="eyebrow">10 · Reflection</p>
             <h2>What I'm <em>taking forward.</em></h2>
 
-            <h3>Test with the real device, early.</h3>
-            <p>The Y hint passed every unit test and still failed in my hand. Software that reads sensors can be right while the instruction is wrong. I'd put the real phone in a real hand on day one, not after the build.</p>
-
-            <h3>Words are part of the interface.</h3>
-            <p>"Turn left" means two things depending on whether you watch the phone or the screen. Naming an edge of the device fixed it. I now treat instruction text as something to test, not something to write once.</p>
+            <h3>Test with the real device, and test the words.</h3>
+            <p>The Y hint passed every unit test and still failed in my hand. "Turn left" means two things depending on whether you watch the phone or the screen, and naming an edge of the device fixed it. I'd put a real phone in a real hand on day one, and I now treat instruction text as something to test.</p>
 
             <h3>Watch what people do after they succeed.</h3>
-            <p>Nobody had mentioned the drift after "Fits!" in our walkthroughs. It only showed up with real participants, and it led to a real fix.</p>
+            <p>Nobody mentioned the drift after "Fits!" in our walkthroughs. It only showed up with real participants, and it led to a real fix.</p>
 
-            <h3>Say what the evidence doesn't show.</h3>
-            <p>Three people finishing in about 4 seconds proves tilt works. It doesn't prove it beats a mouse, and the report says so.</p>
+            <h3>Connecting it to the literature.</h3>
+            <p>Klemmer, Hartmann and Takayama (2006) argue that bodies matter in interaction design, and one of their themes is "thinking through doing": people understand by doing as well as by watching. TiltTwin bets on that, since the beginner learns a rotation by performing it with their hands. My pilot only shows the tasks were completable. It doesn't show that doing beats watching, so I treat this as the idea behind the design, not a result.</p>
+            <p>Ishii and Ullmer (1997) describe tangible interfaces as giving digital information a physical form. Here the phone is the physical form of the 3D part. Nielsen's (1994) heuristic "match between the system and the real world" names the Y-axis bug: "turn left" didn't map to one real action, and an edge of the device did.</p>
 
             <div class="callout">
               <strong>If I did it again, and what's missing</strong>
@@ -380,6 +382,9 @@
 
             <h4 style="margin-top:40px">Sources I used beyond lecture</h4>
             <ul class="refs">
+              <li>Ishii, H., &amp; Ullmer, B. (1997). Tangible bits: Towards seamless interfaces between people, bits and atoms. In <em>Proceedings of CHI '97.</em> ACM.</li>
+              <li>Klemmer, S. R., Hartmann, B., &amp; Takayama, L. (2006). How bodies matter: Five themes for interaction design. In <em>Proceedings of DIS '06.</em> ACM.</li>
+              <li>Nielsen, J. (1994). Enhancing the explanatory power of usability heuristics. In <em>Proceedings of CHI '94.</em> ACM.</li>
               <li>W3C. <em>DeviceOrientation Event Specification.</em> The alpha, beta and gamma angles and their rotation order. I checked the unit-test signs against it.</li>
               <li>three.js <em>DeviceOrientationControls.</em> The maths for turning sensor angles into a quaternion. Our <code>deviceQuaternion</code> function follows it.</li>
               <li>Dobrowolski, P. (2015). <em>Swing-twist decomposition in Clifford algebra.</em> arXiv:1506.05481. The standard technique for isolating the turn around one axis.</li>
@@ -406,7 +411,7 @@
     </div>
   </footer>
 
-  <script src="js/site.js?v=15"></script>
-  <script src="js/bubbles.js?v=15"></script>
+  <script src="js/site.js?v=17"></script>
+  <script src="js/bubbles.js?v=17"></script>
 </body>
 </html>

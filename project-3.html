@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=15">
+  <link rel="stylesheet" href="css/style.css?v=17">
   <script>
     // Pick the theme before first paint: saved choice, else the system setting.
     (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) {}
@@ -33,7 +33,7 @@
       </ul>
       <div class="menu-wrap">
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-haspopup="true" aria-label="Menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5.5h12M3 12.5h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
-        <div class="menu" id="menu"><div class="menu-sections"><a href="index.html#work">All work</a><a href="index.html#philosophy">Philosophy</a><a href="index.html#growth">Growth</a><a href="index.html#about">About</a><a href="index.html#ai">AI use</a></div></div>
+        <div class="menu" id="menu"><div class="menu-sections"><a href="project-1.html"><span class="n1">1</span> A Family of Buttons</a><a href="project-2.html"><span class="n1">2</span> TiltTwin</a><a href="project-3.html"><span class="n1">3</span> ShareTurn</a><a href="index.html#philosophy">Philosophy</a><a href="index.html#growth">Growth</a><a href="index.html#about">About</a><a href="index.html#ai">AI use</a></div></div>
       </div>
       <button class="theme-toggle" type="button" aria-label="Switch theme">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -58,6 +58,12 @@
           <div><dt>Methods</dt><dd>10-ideas sketching, feature comparison against the kit, bench testing, storyboard, system diagram, automated tests</dd></div>
           <div><dt>Tools</dt><dd>Arduino UNO R3, ELEGOO kit parts, C++, GitHub Codespaces and Actions, ChatGPT, Claude</dd></div>
         </dl>
+        <div class="glance" role="group" aria-label="At a glance">
+          <div><h2>Outcome</h2><p>A working joystick-driven Lazy Susan. Logic tested on a laptop and the circuit on the bench. No user testing yet.</p></div>
+          <div><h2>My part</h2><p>Firmware, the text-based simulator, the automated controller tests and the GitHub Actions setup.</p></div>
+          <div><h2>What I learned</h2><p>Give every part of the technology a job, and cut what has none.</p></div>
+        </div>
+
 
         <div class="hero-shots">
           <figure class="reveal">
@@ -228,15 +234,14 @@
                 </tbody>
               </table>
             </div>
-            <h3 style="margin-top:36px">Decisions that shaped it</h3>
-            <div class="grid two" style="margin-top:16px">
+                        <details class="more"><summary>The design decisions, one by one</summary><div class="grid two" style="margin-top:16px">
               <div class="card reveal"><h4>Joystick, not potentiometer</h4><p class="muted small">Self-centring stops the motor on release, and one control gives direction and speed with no extra buttons.</p></div>
               <div class="card reveal"><h4>Direct control, no automatic movement</h4><p class="muted small">People should deliberately control the plate. Automatic tracking was unreliable around a table.</p></div>
               <div class="card reveal"><h4>A four-section plate</h4><p class="muted small">It shows the interaction without a full-size serving tray carrying real dishes.</p></div>
               <div class="card reveal"><h4>The kit's motor and driver</h4><p class="muted small">They were available, and they're enough to demonstrate the interaction. A more powerful motor would be needed for real loads.</p></div>
               <div class="card reveal"><h4>No status LEDs or selection buttons</h4><p class="muted small">The motion is already visible, and a button per dish would need the system to know where the plate is.</p></div>
               <div class="card reveal"><h4>Controller logic kept separate</h4><p class="muted small">The logic lives apart from the Arduino code, so teammates without the board can compile and test it on a computer.</p></div>
-            </div>
+            </div></details>
           </section>
 
           <!-- ===== TESTING ===== -->
@@ -313,13 +318,23 @@ bash scripts/simulate.sh   # interactive text simulator</code></pre>
             <h3>Say what you haven't tested.</h3>
             <p>We've checked the logic and the circuit. We haven't checked whether people find it easier than a plain Lazy Susan, and the report says so.</p>
 
+            <h3>Connecting it to the literature.</h3>
+            <p>Houde and Hill (1997) ask what a prototype is meant to test, and we chose to prototype the interaction, not a product that could carry real dishes. Dow et al. (2010) found that exploring several ideas in parallel leads to better work, which our ten sketches before the pivot follow.</p>
+            <p>Norman (2013) calls a control's fit with its effect "natural mapping", and the joystick has it: push direction sets the plate's direction and push distance sets its speed. Hornecker and Buur (2006) add that tangible interaction is social too. ShareTurn has one joystick at one seat, so one person steers the plate for the table, and we haven't tested how a group would negotiate that.</p>
+            <p>Grimes and Harper (2008) argue that HCI food research should celebrate eating as well as fix problems. Our framing is a problem-solving one: getting to the food, and the ideas we cut (conversation prompts, turn-taking displays) were closer to their view. Dropping them kept us focused, but it was a trade-off.</p>
+
             <div class="callout">
               <strong>If I did it again</strong>
               <p>I'd put the four-section plate in front of real diners early, comparing it with a manual Lazy Susan, and I'd drop the start-up arming step or make it visible. Right now a first-time user can't tell it's waiting for them.</p>
             </div>
 
-            <h4 style="margin-top:40px">Tools and sources</h4>
+            <h4 style="margin-top:40px">Sources and tools</h4>
             <ul class="refs">
+              <li>Dow, S. P., Glassco, A., Kass, J., Schwarz, M., Schwartz, D. L., &amp; Klemmer, S. R. (2010). Parallel prototyping leads to better design results, more divergence, and increased self-efficacy. <em>ACM TOCHI, 17</em>(4).</li>
+              <li>Grimes, A., &amp; Harper, R. (2008). Celebratory technology: New directions for food research in HCI. In <em>Proceedings of CHI '08.</em> ACM.</li>
+              <li>Hornecker, E., &amp; Buur, J. (2006). Getting a grip on tangible interaction: A framework on physical space and social interaction. In <em>Proceedings of CHI '06.</em> ACM.</li>
+              <li>Houde, S., &amp; Hill, C. (1997). What do prototypes prototype? In <em>Handbook of Human-Computer Interaction</em> (2nd ed.). Elsevier.</li>
+              <li>Norman, D. A. (2013). <em>The Design of Everyday Things</em> (revised and expanded ed.). Basic Books.</li>
               <li>Arduino. <em>Stepper library.</em> The firmware uses it to drive the 28BYJ-48 motor.</li>
               <li>ELEGOO. <em>UNO R3 starter kit</em> (Arduino UNO R3, analog joystick, ULN2003 driver, 28BYJ-48 stepper motor).</li>
               <li>GitHub. <em>Codespaces</em> and <em>Actions</em>, used to run the tests and simulator and to check every change.</li>
@@ -344,7 +359,7 @@ bash scripts/simulate.sh   # interactive text simulator</code></pre>
     </div>
   </footer>
 
-  <script src="js/site.js?v=15"></script>
-  <script src="js/bubbles.js?v=15"></script>
+  <script src="js/site.js?v=17"></script>
+  <script src="js/bubbles.js?v=17"></script>
 </body>
 </html>

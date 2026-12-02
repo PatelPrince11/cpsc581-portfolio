@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=15">
+  <link rel="stylesheet" href="css/style.css?v=17">
   <script>
     // Pick the theme before first paint: saved choice, else the system setting.
     (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) {}
@@ -33,7 +33,7 @@
       </ul>
       <div class="menu-wrap">
         <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-haspopup="true" aria-label="Menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5.5h12M3 12.5h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
-        <div class="menu" id="menu"><div class="menu-sections"><a href="#work">All work</a><a href="#philosophy">Philosophy</a><a href="#growth">Growth</a><a href="#about">About</a><a href="#ai">AI use</a></div></div>
+        <div class="menu" id="menu"><div class="menu-sections"><a href="project-1.html"><span class="n1">1</span> A Family of Buttons</a><a href="project-2.html"><span class="n1">2</span> TiltTwin</a><a href="project-3.html"><span class="n1">3</span> ShareTurn</a><a href="#philosophy">Philosophy</a><a href="#growth">Growth</a><a href="#about">About</a><a href="#ai">AI use</a></div></div>
       </div>
       <button class="theme-toggle" type="button" aria-label="Switch theme">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -132,6 +132,44 @@
           </a>
           </div>
         </div>
+
+      <div class="wrap">
+        <div class="sub-head reveal">
+          <h3>My part in each project</h3>
+          <p>The case studies are team projects, so here is what was mine, in one place. Each row links to the chapter with the detail.</p>
+        </div>
+        <div class="tbl-wrap reveal">
+          <table class="tbl">
+            <thead><tr><th scope="col">Project</th><th scope="col">My role</th><th scope="col">What I decided or made</th><th scope="col">Detail</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">1 · A Family of Buttons</th><td>Led the AI-assisted build, concept work, testing</td><td>The merge and data-honesty rules, the 30-trait match calculation, merging for any group size, keyboard and reduced-motion support, automated interaction tests.</td><td><a href="project-1.html#contribution">Chapter 9</a></td></tr>
+              <tr><th scope="row">2 · TiltTwin</th><td>V2 implementation, real-device testing, pilot study</td><td>Phone tilt with calibration, live sync, the parts library and fit tasks, hot/cold feedback. Found the Y-axis hint bug on a real iPhone and fixed the wording. Ran the pilot and made the snap-on-target change.</td><td><a href="project-2.html#contribution">Chapter 9</a></td></tr>
+              <tr><th scope="row">3 · ShareTurn</th><td>Firmware, simulator, tests, CI</td><td>The Arduino firmware, the text-based simulator, the automated controller tests and the GitHub Actions setup that runs them.</td><td><a href="project-3.html#contribution">Chapter 9</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="sub-head reveal">
+          <h3>Methods across the projects</h3>
+          <p>Which methods I used where, and which went beyond what we covered in lecture.</p>
+        </div>
+        <div class="tbl-wrap reveal">
+          <table class="tbl">
+            <thead><tr><th scope="col">Method</th><th scope="col" class="c">P1</th><th scope="col" class="c">P2</th><th scope="col" class="c">P3</th><th scope="col">Source</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Parallel sketching (several concepts)</th><td class="c"><span class="y"></span></td><td class="c"><span class="y"></span></td><td class="c"><span class="y"></span></td><td><span class="tag">Lecture</span></td></tr>
+              <tr><th scope="row">Criteria or comparison matrix</th><td class="c"><span class="y"></span></td><td class="c"><span class="y"></span></td><td class="c"><span class="y"></span></td><td><span class="tag">Lecture</span></td></tr>
+              <tr><th scope="row">Storyboards</th><td class="c"><span class="y"></span></td><td class="c"><span class="y"></span></td><td class="c"><span class="y"></span></td><td><span class="tag">Lecture</span></td></tr>
+              <tr><th scope="row">Wireframes, two versions</th><td class="c"><span class="n">–</span></td><td class="c"><span class="y"></span></td><td class="c"><span class="n">–</span></td><td><span class="tag">Lecture</span></td></tr>
+              <tr><th scope="row">Pilot study with participants</th><td class="c"><span class="n">–</span></td><td class="c"><span class="y"></span></td><td class="c"><span class="n">–</span></td><td><span class="tag">Lecture</span></td></tr>
+              <tr><th scope="row">Real-device and bench testing</th><td class="c"><span class="n">–</span></td><td class="c"><span class="y"></span></td><td class="c"><span class="y"></span></td><td><span class="tag beyond">Beyond lecture</span></td></tr>
+              <tr><th scope="row">Automated tests (with CI on Project 3)</th><td class="c"><span class="y"></span></td><td class="c"><span class="y"></span></td><td class="c"><span class="y"></span></td><td><span class="tag beyond">Beyond lecture</span></td></tr>
+              <tr><th scope="row">Prototyping with working code or hardware</th><td class="c"><span class="y"></span></td><td class="c"><span class="y"></span></td><td class="c"><span class="y"></span></td><td><span class="tag beyond">Beyond lecture</span></td></tr>
+              <tr><th scope="row">Accessibility built in as a requirement</th><td class="c"><span class="y"></span></td><td class="c"><span class="y"></span></td><td class="c"><span class="n">–</span></td><td><span class="tag beyond">Beyond lecture</span></td></tr>
+              <tr><th scope="row">Reading and applying HCI literature</th><td class="c"><span class="y"></span></td><td class="c"><span class="y"></span></td><td class="c"><span class="y"></span></td><td><span class="tag beyond">Beyond lecture</span></td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -142,6 +180,7 @@
           <p class="eyebrow"><span class="idx">02</span><span class="rule"></span>Design philosophy · v3, December 2026</p>
           <h2>What I believe about design, <em>so far.</em></h2>
           <p class="lead">Each principle came from a real decision in a project and links back to it. I revise the list after every project and record the changes in the <a href="#growth">growth log</a>.</p>
+          <p class="thesis">I design for the <em>space between things</em>: between parts, between people, and between what an interface says and what someone does.</p>
           <p class="version-note">v3 keeps all seven v2 principles, adds a Project 3 example to 02 and 04, and adds an eighth from building ShareTurn: give the technology a job.</p>
         </div>
 
@@ -165,7 +204,7 @@
             <h3><span class="n">02</span>Go wide while ideas are cheap.</h3>
             <div>
               <p>Five concepts on paper cost us an evening. Building the wrong one would have cost us the week. Having several ideas side by side also let us compare them, and that's how we spotted the flaw they all shared. In Project 2, ten sketches let us drop our first idea before we built any of it. In Project 3, ten more sketches did the same for a sensor-driven centrepiece.</p>
-              <p class="from">From <a href="project-1.html#diverge">Project 1 · Diverge</a> <a href="project-2.html#converge">Project 2 · Converge</a> and <a href="project-3.html#diverge">Project 3 · Diverge</a></p>
+              <p class="from">From <a href="project-1.html#diverge">Project 1 · Diverge</a>, <a href="project-2.html#converge">Project 2 · Converge</a> and <a href="project-3.html#diverge">Project 3 · Diverge</a></p>
             </div>
           </li>
           <li class="reveal">
@@ -187,7 +226,7 @@
             <h3><span class="n">04</span>Constraints are design material.</h3>
             <div>
               <p>We had one week, four schedules and nobody who could animate. The puzzle and mountain concepts looked great on paper, but we couldn't have built them in time, so we dropped them. I count what can actually be built as part of the design. In Project 2, limiting each lesson to one axis made the hard part buildable in a week. In Project 3, the kit had no sound sensor, so the clap switch went.</p>
-              <p class="from">From <a href="project-1.html#converge">Project 1 · Converge</a> <a href="project-2.html#build">Project 2 · Build</a> and <a href="project-3.html#converge">Project 3 · Converge</a></p>
+              <p class="from">From <a href="project-1.html#converge">Project 1 · Converge</a>, <a href="project-2.html#build">Project 2 · Build</a> and <a href="project-3.html#converge">Project 3 · Converge</a></p>
             </div>
           </li>
           <li class="reveal">
@@ -241,6 +280,26 @@
             </div>
           </li>
         </ol>
+
+        <div class="sub-head reveal">
+          <h3>How the principles changed</h3>
+          <p>One row per principle, from v1 in October to v3 in December.</p>
+        </div>
+        <div class="tbl-wrap evolve reveal">
+          <table class="tbl">
+            <thead><tr><th scope="col">Principle</th><th scope="col">v1 · Oct</th><th scope="col">v2 · Nov</th><th scope="col">v3 · Dec</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">01 Design how the parts relate</th><td><span class="st kept">Written</span></td><td><span class="st wide">Widened to include the people</span></td><td><span class="st kept">Kept</span></td></tr>
+              <tr><th scope="row">02 Go wide while ideas are cheap</th><td><span class="st kept">Written</span></td><td><span class="st kept">Kept, with a P2 example</span></td><td><span class="st kept">Added a P3 example</span></td></tr>
+              <tr><th scope="row">03 Be honest with the data</th><td><span class="st kept">Written</span></td><td><span class="st wide">Widened to the evidence</span></td><td><span class="st kept">Kept</span></td></tr>
+              <tr><th scope="row">04 Constraints are design material</th><td><span class="st kept">Written</span></td><td><span class="st kept">Kept, with a P2 example</span></td><td><span class="st kept">Added a P3 example</span></td></tr>
+              <tr><th scope="row">05 Build accessibility in from the start</th><td><span class="st kept">Written</span></td><td><span class="st kept">Added the drag fallback example</span></td><td><span class="st kept">Kept</span></td></tr>
+              <tr><th scope="row">06 Words are interface</th><td>–</td><td><span class="st new">New, from the Y-axis hint bug</span></td><td><span class="st kept">Kept</span></td></tr>
+              <tr><th scope="row">07 Watch what people do after they succeed</th><td>–</td><td><span class="st new">New, from the pilot</span></td><td><span class="st kept">Kept</span></td></tr>
+              <tr><th scope="row">08 Give the technology a job</th><td>–</td><td>–</td><td><span class="st new">New, from ShareTurn</span></td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -362,6 +421,6 @@
     </div>
   </footer>
 
-  <script src="js/site.js?v=15"></script>
+  <script src="js/site.js?v=17"></script>
 </body>
 </html>
