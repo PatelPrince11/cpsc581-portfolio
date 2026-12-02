@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShareTurn · Prince Patel</title>
+  <meta name="description" content="CPSC 581 Project 3 case study: ShareTurn, a motorized Lazy Susan you control with a joystick. Ten ideas, a pivot away from sensors, an Arduino prototype and tests that run without the hardware.">
+  <meta name="theme-color" content="#f4f0e8" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121014" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='28' cy='28' r='22' fill='%234c6fe0'/><circle cx='72' cy='28' r='22' fill='%23e39a4e'/><circle cx='28' cy='72' r='22' fill='%238b6fe0'/><circle cx='72' cy='72' r='22' fill='%232fae93'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css?v=10">
+  <script>
+    // Pick the theme before first paint: saved choice, else the system setting.
+    (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <nav class="nav" aria-label="Primary">
+    <div class="wrap">
+      <a class="brand" href="index.html" aria-label="Prince Patel, home">
+        <svg class="mark" viewBox="0 0 18 18" aria-hidden="true"><circle cx="4.5" cy="4.5" r="4" fill="var(--prince)"/><circle cx="13.5" cy="4.5" r="4" fill="var(--mark)"/><circle cx="4.5" cy="13.5" r="4" fill="var(--ayushi)"/><circle cx="13.5" cy="13.5" r="4" fill="var(--adrian)"/></svg>
+        <span class="name">Prince Patel</span> <span>· CPSC 581</span>
+      </a>
+      <ul>
+        <li><a href="index.html#work">Work</a></li>
+        <li><a href="index.html#philosophy">Philosophy</a></li>
+        <li><a href="index.html#growth">Growth</a></li>
+        <li><a href="index.html#about">About</a></li>
+      </ul>
+      <button class="theme-toggle" type="button" aria-label="Switch theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
+      </button>
+    </div>
+  </nav>
+
+  <main id="main">
+    <header class="cs-hero">
+      <div class="wrap">
+        <p class="eyebrow"><a href="index.html#work">← All work</a> · Project 3</p>
+        <h1 class="display">Share<em>Turn</em></h1>
+        <p class="lead">The brief was to augment the eating experience. We built a motorized Lazy Susan for sharing food. Someone at the table pushes a joystick, the plate turns, and the dish they want comes to them without reaching across the table or spinning the tray by hand.</p>
+
+        <dl class="facts">
+          <div><dt>Team</dt><dd>Kevin, Ayushi Patil, Prince Patel</dd></div>
+          <div><dt>My role</dt><dd>Firmware, the text-based simulator, automated controller tests and the GitHub Actions setup</dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/Kevin398/ShareTurn" target="_blank" rel="noopener">github.com/Kevin398/ShareTurn ↗</a></dd></div>
+          <div><dt>Timeline</dt><dd>Fall 2026</dd></div>
+          <div><dt>Methods</dt><dd>10-ideas sketching, feature comparison against the kit, bench testing, storyboard, system diagram, automated tests</dd></div>
+          <div><dt>Tools</dt><dd>Arduino UNO R3, ELEGOO kit parts, C++, GitHub Codespaces and Actions, ChatGPT, Claude</dd></div>
+        </dl>
+
+        <div class="hero-shots">
+          <figure class="reveal">
+            <button class="fig contain" type="button"><img src="assets/p3/prototype.jpg" alt="The assembled ShareTurn prototype: an Arduino UNO and breadboard at the top, a joystick on the right beside a tape strip marked 'your seat', a ULN2003 driver board on the left, and the four-section plate at the bottom." loading="lazy"></button>
+            <figcaption>The prototype. The joystick sits beside a tape strip marked "your seat".</figcaption>
+          </figure>
+          <figure class="reveal">
+            <button class="fig contain" type="button"><img src="assets/p3/in-use.jpg" alt="A hand pushing the joystick while the driver board's LEDs are lit and the plate sits at the bottom left." loading="lazy"></button>
+            <figcaption>In use. The driver board's LEDs light up while the plate is being driven.</figcaption>
+          </figure>
+        </div>
+        <p class="embed-note"><span>This one is hardware, so there's no live link. The code, tests and build steps are in the public repository.</span></p>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <div class="cs-layout">
+        <aside class="toc" aria-label="On this page">
+          <ol>
+            <li><a href="#brief">The brief</a></li>
+            <li><a href="#diverge">Diverge</a></li>
+            <li><a href="#converge">Converge</a></li>
+            <li><a href="#control">The control</a></li>
+            <li><a href="#specify">Storyboard &amp; diagram</a></li>
+            <li><a href="#build">Build</a></li>
+            <li><a href="#testing">Software &amp; testing</a></li>
+            <li><a href="#limits">Limits</a></li>
+            <li><a href="#contribution">My contribution</a></li>
+            <li><a href="#reflection">Reflection</a></li>
+          </ol>
+        </aside>
+
+        <article>
+          <!-- ===== BRIEF ===== -->
+          <section class="chapter" id="brief">
+            <p class="eyebrow">01 · The brief</p>
+            <h2>Something for the <em>middle of the table.</em></h2>
+            <p>Group Project 3 was "Augment Eating Experience". Our starting question was how an object at the centre of a shared meal could respond to the people eating around it.</p>
+            <p>We had an Arduino kit, and the kit set the limits for everything that follows: what we could sense, what we could move, and what we could realistically build.</p>
+          </section>
+
+          <!-- ===== DIVERGE ===== -->
+          <section class="chapter" id="diverge">
+            <p class="eyebrow">02 · Diverge</p>
+            <h2>Ten ways to <em>augment sharing.</em></h2>
+            <p>Our first idea was a centrepiece that found where people sat around a table and turned toward them. An ultrasonic sensor would locate people, a clap would switch it on and off, and green and red LEDs would show whether it was active. Then we sketched ten ideas, including automatic rotation, remote control, food-selection buttons, condiment sharing and conversation prompts.</p>
+            <div class="grid three" style="margin-top:28px">
+              <figure class="reveal">
+                <button class="fig contain" type="button"><img src="assets/p3/concepts-1-4.png" alt="Sketches of concepts 1 to 4: an ultrasonic sensor finding the closest person, a remote control rotating the tray, selecting a food button so the tray rotates it to you, and the tray rotating to a person when a hand approaches." loading="lazy"></button>
+                <figcaption>Concepts 1–4: find the nearest person with ultrasound; remote control; press a food button; rotate toward an approaching hand.</figcaption>
+              </figure>
+              <figure class="reveal">
+                <button class="fig contain" type="button"><img src="assets/p3/concepts-5-8.png" alt="Sketches of concepts 5 to 8: rotating condiments independently of the food, a glowing button for turn-taking, a wheel spinner for food-sharing options, and a conversation prompter." loading="lazy"></button>
+                <figcaption>Concepts 5–8: independent condiments; a turn-taking button; a wheel spinner; a conversation prompter.</figcaption>
+              </figure>
+              <figure class="reveal">
+                <button class="fig contain" type="button"><img src="assets/p3/concepts-9-10.png" alt="Sketches of concepts 9 and 10: separate glowing buttons for sharing, and an instructive pre-meal ritual." loading="lazy"></button>
+                <figcaption>Concepts 9–10: separate glowing buttons to share; a pre-meal ritual.</figcaption>
+              </figure>
+            </div>
+            <div class="callout">
+              <strong>When these were drawn</strong>
+              <p>We drew the sketches in Figures 1 to 4 on November 18, 2026, to document and communicate ideas and decisions from earlier in the project. They record those ideas. They are not drawings made during the original discussions.</p>
+            </div>
+          </section>
+
+          <!-- ===== CONVERGE ===== -->
+          <section class="chapter" id="converge">
+            <p class="eyebrow">03 · Converge</p>
+            <h2>Why the first idea <em>didn't survive the kit.</em></h2>
+            <p>When we checked the first idea against the components we had and how the interaction would work, three problems showed up:</p>
+            <ul>
+              <li><strong>Unreliable sensing.</strong> An ultrasonic sensor can't necessarily tell a person from a chair, a dish or anything else around a table.</li>
+              <li><strong>Missing hardware.</strong> The Arduino kit has no sound sensor, so clap detection was out.</li>
+              <li><strong>Unclear purpose.</strong> The bigger question was what a plate that automatically follows people is good for.</li>
+            </ul>
+            <p>We kept the rotation and gave it a clearer job. A motorized Lazy Susan lets people share food without reaching over or turning the tray themselves, which matters most when the middle of the table is hard to reach. To show that without building a full-size serving tray, we used a lightweight plate divided into four sections with different food illustrations.</p>
+
+            <p>We compared each remaining idea on what it added, what it cost in complexity or reliability, and whether it served the goal of reaching shared food.</p>
+            <div class="matrix-wrap reveal">
+              <table class="matrix">
+                <thead><tr><th scope="col">Idea</th><th scope="col">Value</th><th scope="col">Cost or risk</th><th scope="col">Decision</th></tr></thead>
+                <tbody>
+                  <tr class="win"><th scope="row">Motorized Lazy Susan, direct control</th><td>Clear purpose: bring food to a person without reaching</td><td>Needs a control the user operates</td><td><span class="chip yes dot">Built</span></td></tr>
+                  <tr><th scope="row">Automatic person tracking</th><td>Hands-free</td><td>Unreliable around chairs and dishes, and users lose control</td><td><span class="chip no dot">Dropped</span></td></tr>
+                  <tr><th scope="row">Clap to start and stop</th><td>Hands-free toggle</td><td>No sound sensor in the kit, and pointless once control is direct</td><td><span class="chip no dot">Dropped</span></td></tr>
+                  <tr><th scope="row">Green and red status LEDs</th><td>Showed whether tracking was on</td><td>Extra electronics, and a moving plate already shows its own state</td><td><span class="chip no dot">Dropped</span></td></tr>
+                  <tr><th scope="row">Food-selection buttons</th><td>One press brings a dish to you</td><td>The system would have to know the plate's position</td><td><span class="chip no dot">Dropped</span></td></tr>
+                  <tr><th scope="row">Conversation prompts, turn-taking displays</th><td>More interaction at the table</td><td>Unrelated to reaching shared food, and it dilutes the focus</td><td><span class="chip no dot">Dropped</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="small muted">These are our own design judgments against the component list and the project's purpose, not measured results.</p>
+            <div class="callout">
+              <strong>Decision</strong>
+              <p>Build one clear interaction: rotate shared food with a joystick, without physically turning the tray. We gave up automatic behaviour and the extra features so the device has a purpose, instead of using electronics because we happened to have them.</p>
+            </div>
+          </section>
+
+          <!-- ===== CONTROL ===== -->
+          <section class="chapter" id="control">
+            <p class="eyebrow">04 · The control</p>
+            <h2>Four ways to <em>turn a plate.</em></h2>
+            <p>The main remaining question was how someone should control the plate. A second sketch set compared manual rotation, buttons, a potentiometer and a joystick, each drawn beside the rotating plate.</p>
+            <figure class="reveal" style="max-width:720px;margin:24px 0">
+              <button class="fig contain" type="button"><img src="assets/p3/controls.png" alt="Sketch titled ShareTurn Concepts showing four controls, each beside a rotating plate: 1 manual, 2 buttons, 3 potentiometer, 4 joystick." loading="lazy"></button>
+              <figcaption>Four controls, each drawn beside the plate it would turn.</figcaption>
+            </figure>
+            <div class="matrix-wrap reveal">
+              <table class="matrix">
+                <thead><tr><th scope="col">Control</th><th scope="col">Strengths</th><th scope="col">Weaknesses</th><th scope="col">Decision</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Manual rotation</th><td>No electronics</td><td>You still reach over and turn the tray, which is the problem we wanted to remove</td><td>Baseline only</td></tr>
+                  <tr><th scope="row">Buttons</th><td>Simple, discrete inputs</td><td>Direction and speed would need more buttons</td><td>Not chosen</td></tr>
+                  <tr><th scope="row">Potentiometer</th><td>Either way of turning the knob rotates the plate, and more turn gives more speed</td><td>You have to turn the knob back to the middle to stop</td><td>Considered first, not chosen</td></tr>
+                  <tr class="win"><th scope="row">Joystick</th><td>Springs back to centre on release, so letting go stops the motor. Direction and speed in one control</td><td>None found in bench testing. Not tested with users</td><td><span class="chip yes dot">Chosen</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="small muted">The judgments come from our own hands-on use of the kit, not from user testing.</p>
+            <p>The choice wasn't tidy. We wanted the potentiometer from the kit first. While setting up the hardware we couldn't find it, so we switched to the joystick. When the potentiometer turned up, we kept the joystick anyway because it fit better. Letting go stops the plate, and one control covers direction and speed.</p>
+          </section>
+
+          <!-- ===== SPECIFY ===== -->
+          <section class="chapter" id="specify">
+            <p class="eyebrow">05 · Storyboard &amp; diagram</p>
+            <h2>How it should <em>behave and fit together.</em></h2>
+            <p>Before and during the build we documented how the system should behave and how its parts relate: a storyboard of a diner using the joystick, a system diagram, and a rough structural sketch of the plate, motor and base.</p>
+            <div class="grid two">
+              <figure class="reveal">
+                <button class="fig contain" type="button"><img src="assets/p3/storyboard.png" alt="Storyboard in three frames: food sits in the centre of the table on a Lazy Susan; the joystick moves the Lazy Susan; the diner releases the joystick and grabs the food they want." loading="lazy"></button>
+                <figcaption>Storyboard: food in the centre, the joystick turns it, the diner lets go and takes what they want.</figcaption>
+              </figure>
+              <figure class="reveal">
+                <button class="fig contain" type="button"><img src="assets/p3/system-diagram.png" alt="System diagram: joystick VRy to analog input A0 to Arduino UNO to pins D8 to D11 to the ULN2003 motor driver to the 28BYJ-48 stepper motor, with the Arduino powered at 5 volts and ground." loading="lazy"></button>
+                <figcaption>System diagram: joystick → A0 → Arduino UNO → D8–D11 → ULN2003 driver → stepper motor.</figcaption>
+              </figure>
+              <figure class="reveal">
+                <button class="fig contain" type="button"><img src="assets/p3/structure.png" alt="Structural sketch: the plate sits on the motor, which is mounted in the base." loading="lazy"></button>
+                <figcaption>Structure: the plate sits on the motor, and the motor is mounted in the base.</figcaption>
+              </figure>
+            </div>
+          </section>
+
+          <!-- ===== BUILD ===== -->
+          <section class="chapter" id="build">
+            <p class="eyebrow">06 · Build</p>
+            <h2>One joystick, <em>one motor.</em></h2>
+            <p>The prototype uses an Arduino UNO R3, an analog joystick, a ULN2003 driver board and the small 28BYJ-48 stepper motor from the ELEGOO kit. The joystick's Y-axis goes to analog input A0. The Arduino reads that position and sets the motor's direction and speed through the driver. We tested the circuit first, then attached a lightweight plate with four illustrated sections (pizza, burger, cake, sushi) to show the behaviour.</p>
+            <div class="grid two" style="margin-top:20px">
+              <figure class="reveal">
+                <button class="fig contain" type="button"><img src="assets/p3/wiring.jpg" alt="Wiring diagram: joystick VRy to A0, ULN2003 IN1 to IN4 to Arduino D8 to D11, the stepper motor plugged into the driver, and the breadboard used only for the 5 volt and ground rails." loading="lazy"></button>
+                <figcaption>Wiring. The breadboard only carries the 5 V and ground rails.</figcaption>
+              </figure>
+              <figure class="reveal">
+                <button class="fig contain" type="button"><img src="assets/p3/plate.jpg" alt="Close-up of the lightweight plate divided into four sections showing pizza, a burger, cake and sushi." loading="lazy"></button>
+                <figcaption>The plate: four sections with different food illustrations.</figcaption>
+              </figure>
+            </div>
+            <div class="matrix-wrap reveal">
+              <table class="matrix">
+                <thead><tr><th scope="col">Joystick</th><th scope="col">Plate</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Centre (released)</th><td>Motor stopped</td></tr>
+                  <tr><th scope="row">Pushed one way</th><td>Rotates in one direction</td></tr>
+                  <tr><th scope="row">Pushed the other way</th><td>Rotation reverses</td></tr>
+                  <tr><th scope="row">Further from centre</th><td>Faster (about 2–7 RPM commanded)</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <h3 style="margin-top:36px">Decisions that shaped it</h3>
+            <div class="grid two" style="margin-top:16px">
+              <div class="card reveal"><h4>Joystick, not potentiometer</h4><p class="muted small">Self-centring stops the motor on release, and one control gives direction and speed with no extra buttons.</p></div>
+              <div class="card reveal"><h4>Direct control, no automatic movement</h4><p class="muted small">People should deliberately control the plate. Automatic tracking was unreliable around a table.</p></div>
+              <div class="card reveal"><h4>A four-section plate</h4><p class="muted small">It shows the interaction without a full-size serving tray carrying real dishes.</p></div>
+              <div class="card reveal"><h4>The kit's motor and driver</h4><p class="muted small">They were available, and they're enough to demonstrate the interaction. A more powerful motor would be needed for real loads.</p></div>
+              <div class="card reveal"><h4>No status LEDs or selection buttons</h4><p class="muted small">The motion is already visible, and a button per dish would need the system to know where the plate is.</p></div>
+              <div class="card reveal"><h4>Controller logic kept separate</h4><p class="muted small">The logic lives apart from the Arduino code, so teammates without the board can compile and test it on a computer.</p></div>
+            </div>
+          </section>
+
+          <!-- ===== TESTING ===== -->
+          <section class="chapter" id="testing">
+            <p class="eyebrow">07 · Software &amp; testing</p>
+            <h2>Testing <em>without the hardware.</em></h2>
+            <p>Only one of us had the physical Arduino and parts. So we set the project up so everyone could still contribute: a repository with the Arduino firmware, the controller logic, automated tests and a text-based simulator. The controller code doesn't touch hardware, so the same logic compiles and runs on a laptop.</p>
+            <div class="matrix-wrap reveal">
+              <table class="matrix">
+                <thead><tr><th scope="col">What</th><th scope="col">How</th><th scope="col">Status</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Controller logic</th><td>Automated tests, run in GitHub Codespaces</td><td><span class="chip yes dot">Worked</span></td></tr>
+                  <tr><th scope="row">Interactive behaviour</th><td>Text-based simulator, run in Codespaces</td><td><span class="chip yes dot">Worked</span></td></tr>
+                  <tr><th scope="row">Regression checks</th><td>GitHub Actions runs the tests automatically</td><td><span class="chip yes dot">Set up</span></td></tr>
+                  <tr><th scope="row">Circuit and motor</th><td>Assembled and tested on the Arduino</td><td><span class="chip yes dot">Worked on the bench</span></td></tr>
+                  <tr><th scope="row">Hardware changes</th><td>Must be checked on the physical board</td><td><span class="chip part dot">Done by hand</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p>Anyone can run both from the repository root. The tests report PASS for startup, stopping, direction, input limits and speed bounds. In the simulator you type joystick readings: enter 512 (centre) first to arm the controller, then try 800, 1023, 200, 0 and 512, and it prints the armed state, direction (−1, 0 or 1) and speed in RPM.</p>
+<pre class="code"><code>bash scripts/test.sh       # build and run the controller tests
+bash scripts/simulate.sh   # interactive text simulator</code></pre>
+          </section>
+
+          <!-- ===== LIMITS ===== -->
+          <section class="chapter" id="limits">
+            <p class="eyebrow">08 · Limits</p>
+            <h2>What we <em>haven't shown.</em></h2>
+            <p>We've checked that the controller logic behaves as intended and that the circuit works on the bench. We haven't shown through user testing that ShareTurn is easier than a regular Lazy Susan. The study we'd run is simple: people retrieve food from the four sections with ShareTurn and with a manual Lazy Susan, and we compare time, effort and preference. That study is proposed, not done.</p>
+            <ul>
+              <li><strong>No formal user testing.</strong> There's no evidence yet that the joystick beats turning the tray by hand.</li>
+              <li><strong>Not full size.</strong> The small kit motor can't turn a full-size Lazy Susan with real food. That needs a stronger motor, proper bearings and a sturdier structure.</li>
+              <li><strong>Food is represented, not served.</strong> The plate has illustrated sections, not dishes.</li>
+              <li><strong>No plate position tracking.</strong> The system doesn't know which section faces whom, so there's no "bring me the sushi". You turn the plate until the food you want is in front of you.</li>
+              <li><strong>A start-up step.</strong> After power-up the controller ignores the joystick until it has been held near centre once. The plate doesn't respond to the first push, and someone who doesn't know about the step may think it's broken.</li>
+              <li><strong>Hardware changes need the board.</strong> The simulator and tests cover the controller logic, not the wiring or the motor.</li>
+            </ul>
+          </section>
+
+          <!-- ===== CONTRIBUTION ===== -->
+          <section class="chapter" id="contribution">
+            <p class="eyebrow">09 · My contribution</p>
+            <h2>What <em>I</em> did.</h2>
+            <h3>Firmware and simulator</h3>
+            <p>I developed the Arduino firmware and the text-based simulator. The controller logic sits apart from the hardware-specific code, which is what let us run and test it without the board.</p>
+            <h3>Tests and CI</h3>
+            <p>I wrote the automated controller tests and set up GitHub Actions to run them automatically.</p>
+            <h3>Report and design work</h3>
+            <p>I reviewed the sections of the design-process report about my own work. The concept sketches, storyboard and diagrams were Ayushi's and Kevin's work.</p>
+            <h3>AI tools and responsibility</h3>
+            <p>ChatGPT helped draft the initial code and test materials, and I developed the firmware and simulator from there. The team then checked the controller logic with the automated tests and simulator in Codespaces, and Kevin checked the circuit and motor on the real Arduino. The team reviewed all AI-assisted code and text and stayed responsible for the design decisions, implementation, testing and the accuracy of the submitted work.</p>
+
+            <div class="grid three" style="margin-top:28px">
+              <div class="card reveal"><h4>Kevin</h4><p class="muted small">Hardware assembly, circuit testing, prototype photos and the video. He ran the tests in Codespaces and checked the circuit against the firmware.</p></div>
+              <div class="card reveal"><h4>Ayushi</h4><p class="muted small">Concept ideas and sketches (with Kevin), the storyboard, system diagram, structural sketch and wiring documentation, and the design-process write-up.</p></div>
+              <div class="card reveal"><h4>Me</h4><p class="muted small">The firmware, the text simulator, the automated tests and the GitHub Actions setup.</p></div>
+            </div>
+          </section>
+
+          <!-- ===== REFLECTION ===== -->
+          <section class="chapter" id="reflection">
+            <p class="eyebrow">10 · Reflection</p>
+            <h2>What I'm <em>taking forward.</em></h2>
+
+            <h3>Give the technology a job.</h3>
+            <p>Our first design had a sensor, a clap switch and status LEDs, and we couldn't say clearly what it was for. We cut all three and kept the one thing with a clear purpose. A smaller device with a point beat a bigger one that used every part in the box.</p>
+
+            <h3>Let people stay in control.</h3>
+            <p>Tracking people automatically sounded clever and was unreliable. A joystick that stops when you let go gave people control at no cost. The interaction that works is often the one that hands the person a simple lever.</p>
+
+            <h3>Make the work testable without the hardware.</h3>
+            <p>Only one of us had the board. Keeping the controller logic apart from the Arduino code meant the rest of us could write, run and check it on a laptop, and GitHub Actions could run the tests automatically. I'd structure a hardware project this way from the first commit.</p>
+
+            <h3>Say what you haven't tested.</h3>
+            <p>We've checked the logic and the circuit. We haven't checked whether people find it easier than a plain Lazy Susan, and the report says so.</p>
+
+            <div class="callout">
+              <strong>If I did it again</strong>
+              <p>I'd put the four-section plate in front of real diners early, comparing it with a manual Lazy Susan, and I'd drop the start-up arming step or make it visible. Right now a first-time user can't tell it's waiting for them.</p>
+            </div>
+
+            <h4 style="margin-top:40px">Tools and sources</h4>
+            <ul class="refs">
+              <li>Arduino. <em>Stepper library.</em> The firmware uses it to drive the 28BYJ-48 motor.</li>
+              <li>ELEGOO. <em>UNO R3 starter kit</em> (Arduino UNO R3, analog joystick, ULN2003 driver, 28BYJ-48 stepper motor).</li>
+              <li>GitHub. <em>Codespaces</em> and <em>Actions</em>, used to run the tests and simulator and to check every change.</li>
+              <li>OpenAI. (2026). <em>ChatGPT</em> [AI assistant], used for brainstorming, hardware planning, first drafts of code and test materials, and a first draft of the report.</li>
+              <li>Anthropic. (2026). <em>Claude</em> [AI assistant], used to format the design-process report.</li>
+            </ul>
+
+            <nav class="pager" aria-label="Project navigation">
+              <a href="project-2.html">← Project 2: TiltTwin</a>
+              <a href="index.html#philosophy">My design philosophy →</a>
+            </nav>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Prince Patel · CPSC 581, University of Calgary</span>
+      <span>Team: Kevin, Ayushi Patil, Prince Patel · <a href="index.html#ai">How I used AI</a></span>
+    </div>
+  </footer>
+
+  <script src="js/site.js?v=10"></script>
+  <script src="js/bubbles.js?v=10"></script>
+</body>
+</html>

@@ -707,3 +707,11 @@ code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0
 .matrix td { font-variant-numeric: tabular-nums; }
 .grid + p, .shots + p { margin-top: 24px; }
 .ai-use .span { grid-column: 1 / -1; } .ai-use p { margin: 0 0 10px; } .ai-use ul + p { margin-top: 12px; }
+.project.p3 .art { background: #efe6d6; }
+.project.p3 .art img { object-position: 50% 40%; }
+.project.p3 .art .num { color: rgba(255,255,255,.7); text-shadow: 0 1px 8px rgba(0,0,0,.25); }
+pre.code { margin: 16px 0; padding: 16px 18px; border-radius: 14px; background: color-mix(in srgb, var(--text) 7%, transparent); overflow-x: auto; font-size: 0.875rem; line-height: 1.6; }
+pre.code code { background: none; padding: 0; }
+.hero-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 620px; margin-top: 36px; }
+.hero-shots .fig img { aspect-ratio: 3 / 4; object-fit: cover; padding: 0; }
+.hero-shots figcaption { font-size: 0.8125rem; }

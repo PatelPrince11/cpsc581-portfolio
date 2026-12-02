@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=10">
   <script>
     // Pick the theme before first paint: saved choice, else the system setting.
     (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) {}
@@ -45,13 +45,13 @@
     <header class="hero">
       <div class="wrap">
         <div class="hero-copy">
-        <p class="status"><i aria-hidden="true"></i>CPSC 581 · Fall 2026 · Check-in 2</p>
+        <p class="status"><i aria-hidden="true"></i>CPSC 581 · Fall 2026 · Final submission</p>
         <h1 class="name">Prince <em>Patel</em></h1>
         <p class="tagline">I design for the <em class="grad">space between</em> things.</p>
         <p class="lead">This site collects my work for CPSC 581, Human-Computer Interaction: the sketches, the ideas we dropped, the decisions and the prototypes behind each project. It also tracks how my thinking changes over the semester.</p>
         <div class="hero-actions">
-          <a class="btn" href="project-2.html">Read Project 2 →</a>
-          <a class="btn ghost" href="project-1.html">Project 1</a>
+          <a class="btn" href="project-3.html">Read Project 3 →</a>
+          <a class="btn ghost" href="project-2.html">Project 2</a>
           <a class="btn ghost" href="#philosophy">My design philosophy</a>
         </div>
         </div>
@@ -107,13 +107,21 @@
             </div>
           </a>
 
-          <div class="card project soon reveal">
+          <a class="card project p3 reveal" href="project-3.html">
             <div class="info">
-              <p class="eyebrow">Project 3</p>
-              <h3 class="h3"><span class="ital">Upcoming</span></h3>
-              <p class="muted small" style="margin:0">Still in the oven. Coming before December 4, and then it helps me finish my design philosophy.</p>
+              <p class="eyebrow">Project 3 · Group of 3</p>
+              <h3 class="h2">ShareTurn</h3>
+              <div class="meta">
+                <span class="chip">Arduino</span><span class="chip">Physical prototype</span><span class="chip">Testing without hardware</span>
+              </div>
+              <p class="muted">A motorized Lazy Susan for sharing food. We dropped our sensor-driven first idea, picked a joystick over a potentiometer, and wrote the firmware so it could be tested on a laptop without the board.</p>
+              <span class="go">Read the case study →</span>
             </div>
-          </div>
+            <div class="art" aria-hidden="true">
+              <img src="assets/p3/plate.jpg" alt="" loading="lazy">
+              <span class="num">03</span>
+            </div>
+          </a>
           </div>
         </div>
       </div>
@@ -123,10 +131,10 @@
     <section id="philosophy" class="alt">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="eyebrow"><span class="idx">02</span><span class="rule"></span>Design philosophy · v2, November 2026</p>
+          <p class="eyebrow"><span class="idx">02</span><span class="rule"></span>Design philosophy · v3, December 2026</p>
           <h2>What I believe about design, <em>so far.</em></h2>
           <p class="lead">Each principle came from a real decision in a project and links back to it. I revise the list after every project and record the changes in the <a href="#growth">growth log</a>.</p>
-          <p class="version-note">v2 keeps all five v1 principles, widens 01 and 03, adds an example to 05 and adds two new ones from testing TiltTwin on real phones.</p>
+          <p class="version-note">v3 keeps all seven v2 principles, adds a Project 3 example to 02 and 04, and adds an eighth from building ShareTurn: give the technology a job.</p>
         </div>
 
         <ol class="principles">
@@ -148,8 +156,8 @@
             </svg>
             <h3><span class="n">02</span>Go wide while ideas are cheap.</h3>
             <div>
-              <p>Five concepts on paper cost us an evening. Building the wrong one would have cost us the week. Having several ideas side by side also let us compare them, and that's how we spotted the flaw they all shared. In Project 2, ten sketches let us drop our first idea before we built any of it.</p>
-              <p class="from">From <a href="project-1.html#diverge">Project 1 · Diverge</a> and <a href="project-2.html#converge">Project 2 · Converge</a></p>
+              <p>Five concepts on paper cost us an evening. Building the wrong one would have cost us the week. Having several ideas side by side also let us compare them, and that's how we spotted the flaw they all shared. In Project 2, ten sketches let us drop our first idea before we built any of it. In Project 3, ten more sketches did the same for a sensor-driven centrepiece.</p>
+              <p class="from">From <a href="project-1.html#diverge">Project 1 · Diverge</a> <a href="project-2.html#converge">Project 2 · Converge</a> and <a href="project-3.html#diverge">Project 3 · Diverge</a></p>
             </div>
           </li>
           <li class="reveal">
@@ -170,8 +178,8 @@
             </svg>
             <h3><span class="n">04</span>Constraints are design material.</h3>
             <div>
-              <p>We had one week, four schedules and nobody who could animate. The puzzle and mountain concepts looked great on paper, but we couldn't have built them in time, so we dropped them. I count what can actually be built as part of the design. In Project 2, limiting each lesson to one axis made the hard part buildable in a week.</p>
-              <p class="from">From <a href="project-1.html#converge">Project 1 · Converge</a> and <a href="project-2.html#build">Project 2 · Build</a></p>
+              <p>We had one week, four schedules and nobody who could animate. The puzzle and mountain concepts looked great on paper, but we couldn't have built them in time, so we dropped them. I count what can actually be built as part of the design. In Project 2, limiting each lesson to one axis made the hard part buildable in a week. In Project 3, the kit had no sound sensor, so the clap switch went.</p>
+              <p class="from">From <a href="project-1.html#converge">Project 1 · Converge</a> <a href="project-2.html#build">Project 2 · Build</a> and <a href="project-3.html#converge">Project 3 · Converge</a></p>
             </div>
           </li>
           <li class="reveal">
@@ -209,6 +217,19 @@
             <div>
               <p>After the "Fits!" message, all three pilot participants relaxed their hands, and the expert's view drifted away from the target. We never saw that in walkthroughs. Success isn't the end of the interaction, so I now watch what happens next. This one led to the snap-on-target fix.</p>
               <p class="from">New in v2, from <a href="project-2.html#testing">Project 2 · Testing</a></p>
+            </div>
+          </li>
+          <li class="reveal">
+            <svg class="glyph" viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="25" fill="none" stroke="var(--text)" stroke-width="1.5"/>
+              <path d="M32 32L32 8M32 32L53 44M32 32L11 44" stroke="var(--line)" stroke-width="1.5"/>
+              <circle cx="32" cy="32" r="8" fill="var(--team)"/>
+              <circle cx="32" cy="8" r="3.5" fill="var(--text-3)"/>
+            </svg>
+            <h3><span class="n">08</span>Give the technology a job.</h3>
+            <div>
+              <p>Our first ShareTurn idea had a distance sensor, a clap switch and status lights, and we couldn't say clearly what it was for. We cut all three and kept the one thing with a purpose: bring food to the person who wants it. Parts being in the box is not a reason to use them.</p>
+              <p class="from">New in v3, from <a href="project-3.html#converge">Project 3 · Converge</a></p>
             </div>
           </li>
         </ol>
@@ -250,10 +271,15 @@
             <h4>Check-in 2 and design philosophy v2</h4>
             <p>Added the Project 2 case study. The principles are now v2: two widened, one extended with an example and two new ones from testing.</p>
           </li>
-          <li>
+          <li class="done">
+            <time datetime="2026-11">November 2026</time>
+            <h4>Project 3: ShareTurn</h4>
+            <p>The biggest change was cutting. Our first idea used every sensor we could find, and it didn't have a clear purpose. Once we asked what the device was for, most of the electronics went and the project got better. I also learned to build for the teammates who don't have the hardware: keeping the controller logic apart from the Arduino code let everyone run and test it on a laptop. And again I said plainly what we hadn't tested, which here is whether anyone finds it easier than a plain Lazy Susan.</p>
+          </li>
+          <li class="next">
             <time datetime="2026-12-04">Dec 4, 2026</time>
             <h4>Final portfolio</h4>
-            <p>Project 3, the final version of my principles and a look back across all three projects.</p>
+            <p>All three projects, design philosophy v3 and a look back across the semester.</p>
           </li>
         </ol>
       </div>
@@ -285,6 +311,7 @@
           <div class="card span">
             <h3>On the course projects</h3>
             <p class="muted"><strong>Project 1.</strong> I used Claude Code (Claude Sonnet 5.5) to help develop the app. I directed the work and reviewed the result. <a href="project-1.html#build">Case study</a></p>
+            <p class="muted"><strong>Project 3 (ShareTurn).</strong> Our team used ChatGPT and Claude. ChatGPT helped brainstorm early ideas, plan the Arduino implementation, draft the initial code and test materials, and write a first draft of the design-process report from our notes. Claude formatted that report: the tables, figure placement and captions. It did not draw the sketches, take the photos or run any test. I developed the firmware and the simulator, and the team checked the controller logic with the automated tests and simulator, and Kevin checked the circuit on the real Arduino. <a href="project-3.html#contribution">Case study</a></p>
             <p class="muted"><strong>Project 2 (TiltTwin).</strong> Our team used Claude and ChatGPT for implementation, project planning, debugging and documentation.</p>
             <ul>
               <li>Claude helped implement parts of the v2 prototype: the phone-orientation hook, the sync layer and the feedback UI. It also helped with unit tests, screenshots and a first draft of the design-process report.</li>
@@ -301,6 +328,7 @@
               <li>The core concepts, design directions and major project decisions were ours.</li>
               <li>Our team selected and put together the hobby lists and ITP personality results the Project 1 app uses.</li>
               <li>For TiltTwin, our team did the real-device testing, ran the three-person pilot and decided what to change based on the feedback.</li>
+              <li>For ShareTurn, our team assembled and tested the Arduino prototype and photographed it, and drew the concept sketches, storyboard and diagrams.</li>
             </ul>
           </div>
         </div>
@@ -313,8 +341,8 @@
           <g stroke="var(--text-3)" stroke-width="1.25" stroke-dasharray="1 6" stroke-linecap="round"><line x1="22" y1="20" x2="98" y2="20"/><line x1="122" y1="20" x2="198" y2="20"/><line x1="222" y1="20" x2="298" y2="20"/></g>
           <circle cx="10" cy="20" r="10" fill="var(--prince)"/><circle cx="110" cy="20" r="10" fill="var(--mark)"/><circle cx="210" cy="20" r="10" fill="var(--ayushi)"/><circle cx="310" cy="20" r="10" fill="var(--adrian)"/>
         </svg>
-        <p class="big">Thanks for reading. <em>More soon.</em></p>
-        <p class="muted">Project 3 goes up here before the final submission on December 4.</p>
+        <p class="big">Thanks for reading. <em>That's the semester.</em></p>
+        <p class="muted">All three projects are in. The final submission is December 4.</p>
       </div>
     </div>
   </main>
@@ -326,7 +354,7 @@
     </div>
   </footer>
 
-  <script src="js/site.js?v=8"></script>
-  <script src="js/bubbles.js?v=8"></script>
+  <script src="js/site.js?v=10"></script>
+  <script src="js/bubbles.js?v=10"></script>
 </body>
 </html>
