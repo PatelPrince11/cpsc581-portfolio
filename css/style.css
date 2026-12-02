@@ -760,3 +760,29 @@ pre.code code { background: none; padding: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .menu, .menu-btn svg { transition: none; } }
 @media (prefers-contrast: more) { .menu { border-color: var(--text); } }
+
+/* ---- Nav v3: monogram, numbered project pills, one right-hand group ---- */
+.nav .wrap { gap: 16px; }
+.brand .mono { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--text); color: var(--bg); font-family: var(--serif); font-size: 1.2rem; letter-spacing: -0.04em; line-height: 1; }
+.brand:hover .mono { transform: rotate(-4deg); }
+.brand .mono { transition: transform 200ms cubic-bezier(.2,.8,.2,1); }
+.pjs { display: flex; gap: 8px; align-items: center; padding-left: 16px; margin-left: 2px; border-left: 1px solid var(--line); }
+.pj { position: relative; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--c); color: var(--t); font-size: .8125rem; font-weight: 700; text-decoration: none; font-variant-numeric: tabular-nums; transition: transform 160ms cubic-bezier(.2,.8,.2,1); }
+.pj:hover { text-decoration: none; transform: translateY(-2px); }
+.pj:active { transform: scale(.94); }
+.pj[aria-current="page"] { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--c); }
+.pj::after { content: attr(data-tip); position: absolute; top: calc(100% + 10px); left: 50%; transform: translate(-50%, -4px); padding: 5px 10px; border-radius: 8px; background: var(--text); color: var(--bg); font-size: .75rem; font-weight: 600; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity 140ms ease, transform 160ms ease; }
+@media (hover: hover) { .pj:hover::after { opacity: 1; transform: translate(-50%, 0); } }
+.pj:focus-visible::after { opacity: 1; transform: translate(-50%, 0); }
+.nav ul { gap: 2px; }
+.menu-wrap { display: none; }
+.menu { padding: 6px; }
+.menu-btn { width: 36px; height: 36px; padding: 0; justify-content: center; border: 0; background: transparent; color: var(--text-2); }
+.menu-btn svg { width: 18px; height: 18px; transform: none !important; }
+.menu-sections { display: block; border: 0; margin: 0; padding: 0; }
+@media (max-width: 760px) {
+  .menu-wrap { display: block; margin-left: auto; }
+  .nav ul { display: none; }
+  .pjs { padding-left: 12px; gap: 6px; }
+}
+@media (prefers-reduced-motion: reduce) { .pj, .brand .mono, .pj::after { transition: none; } }

@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=12">
+  <link rel="stylesheet" href="css/style.css?v=13">
   <script>
     // Pick the theme before first paint: saved choice, else the system setting.
     (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) {}
@@ -23,10 +23,8 @@
 
   <nav class="nav" aria-label="Primary">
     <div class="wrap">
-      <a class="brand" href="index.html" aria-label="Prince Patel, home">
-        <svg class="mark" viewBox="0 0 18 18" aria-hidden="true"><circle cx="4.5" cy="4.5" r="4" fill="var(--prince)"/><circle cx="13.5" cy="4.5" r="4" fill="var(--mark)"/><circle cx="4.5" cy="13.5" r="4" fill="var(--ayushi)"/><circle cx="13.5" cy="13.5" r="4" fill="var(--adrian)"/></svg>
-        <span class="name">Prince Patel</span> <span>· CPSC 581</span>
-      </a>
+      <a class="brand" href="index.html" aria-label="Prince Patel, home"><span class="mono" aria-hidden="true">PP</span></a>
+      <div class="pjs" role="group" aria-label="Projects"><a class="pj" href="project-1.html" data-tip="A Family of Buttons" aria-label="Project 1: A Family of Buttons" style="--c:#4c6fe0;--t:#fff">1</a><a class="pj" href="project-2.html" data-tip="TiltTwin" aria-label="Project 2: TiltTwin" style="--c:#e39a4e;--t:#1d1b20">2</a><a class="pj" href="project-3.html" aria-current="page" data-tip="ShareTurn" aria-label="Project 3: ShareTurn" style="--c:#2fae93;--t:#0d2a24">3</a></div>
       <ul>
         <li><a href="index.html#philosophy">Philosophy</a></li>
         <li><a href="index.html#growth">Growth</a></li>
@@ -34,15 +32,8 @@
         <li><a href="index.html#ai">AI use</a></li>
       </ul>
       <div class="menu-wrap">
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-haspopup="true"><span class="lbl">Project 3</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        <div class="menu" id="menu">
-          <p class="menu-label">Projects</p>
-        <a href="project-1.html"><i style="background:#4c6fe0" aria-hidden="true"></i><span><b>A Family of Buttons</b><small>Project 1 · Group of 4</small></span></a>
-        <a href="project-2.html"><i style="background:#e39a4e" aria-hidden="true"></i><span><b>TiltTwin</b><small>Project 2 · Group of 3</small></span></a>
-        <a href="project-3.html" aria-current="page"><i style="background:#2fae93" aria-hidden="true"></i><span><b>ShareTurn</b><small>Project 3 · Group of 3</small></span></a>
-          <a class="menu-all" href="index.html#work">All work →</a>
-          <div class="menu-sections"><p class="menu-label">On this site</p><a href="index.html#philosophy">Philosophy</a><a href="index.html#growth">Growth</a><a href="index.html#about">About</a><a href="index.html#ai">AI use</a></div>
-        </div>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-haspopup="true" aria-label="Menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5.5h12M3 12.5h12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+        <div class="menu" id="menu"><div class="menu-sections"><a href="index.html#work">All work</a><a href="index.html#philosophy">Philosophy</a><a href="index.html#growth">Growth</a><a href="index.html#about">About</a><a href="index.html#ai">AI use</a></div></div>
       </div>
       <button class="theme-toggle" type="button" aria-label="Switch theme">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
@@ -353,7 +344,7 @@ bash scripts/simulate.sh   # interactive text simulator</code></pre>
     </div>
   </footer>
 
-  <script src="js/site.js?v=12"></script>
-  <script src="js/bubbles.js?v=12"></script>
+  <script src="js/site.js?v=13"></script>
+  <script src="js/bubbles.js?v=13"></script>
 </body>
 </html>
