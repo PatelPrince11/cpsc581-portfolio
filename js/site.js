@@ -136,3 +136,30 @@
   // Reopening the same image while it is closing reverses back to open.
   img.addEventListener('click', () => { if (closing) play(true); });
 })();
+
+/* Hero desk: drag the polaroids around; a click without a drag opens the project. */
+(() => {
+  const desk = document.getElementById('desk');
+  if (!desk) return;
+  let top = 10;
+  desk.querySelectorAll('.polaroid').forEach((p) => {
+    let sx, sy, ox, oy, moved = false, id = null;
+    p.addEventListener('pointerdown', (e) => {
+      id = e.pointerId; p.setPointerCapture(id);
+      sx = e.clientX; sy = e.clientY; ox = p.offsetLeft; oy = p.offsetTop; moved = false;
+      p.classList.add('drag'); p.style.zIndex = ++top;
+    });
+    p.addEventListener('pointermove', (e) => {
+      if (id === null) return;
+      const dx = e.clientX - sx, dy = e.clientY - sy;
+      if (Math.abs(dx) + Math.abs(dy) > 5) moved = true;
+      p.style.left = Math.max(0, Math.min(desk.clientWidth - p.offsetWidth, ox + dx)) + 'px';
+      p.style.top = Math.max(0, Math.min(desk.clientHeight - p.offsetHeight, oy + dy)) + 'px';
+    });
+    const end = () => { id = null; p.classList.remove('drag'); };
+    p.addEventListener('pointerup', end);
+    p.addEventListener('pointercancel', end);
+    p.addEventListener('click', (e) => { if (moved) e.preventDefault(); });
+    p.addEventListener('dragstart', (e) => e.preventDefault());
+  });
+})();

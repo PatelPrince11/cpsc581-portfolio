@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=10">
+  <link rel="stylesheet" href="css/style.css?v=11">
   <script>
     // Pick the theme before first paint: saved choice, else the system setting.
     (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) {}
@@ -50,14 +50,19 @@
         <p class="tagline">I design for the <em class="grad">space between</em> things.</p>
         <p class="lead">This site collects my work for CPSC 581, Human-Computer Interaction: the sketches, the ideas we dropped, the decisions and the prototypes behind each project. It also tracks how my thinking changes over the semester.</p>
         <div class="hero-actions">
-          <a class="btn" href="project-3.html">Read Project 3 →</a>
-          <a class="btn ghost" href="project-2.html">Project 2</a>
+          <a class="btn" href="#work">See my work →</a>
           <a class="btn ghost" href="#philosophy">My design philosophy</a>
+          <a class="btn ghost" href="#ai">How I used AI</a>
         </div>
         </div>
 
-        <div class="playground constellation" id="hero-pg" data-playground data-mode="personality" aria-label="Interactive demo: the four member bubbles from Project 1. Threads appear between bubbles that drift close.">
-          <span class="hint">The four buttons from Project 1. Throw one.</span>
+        <div class="hero-stage" aria-label="The three projects, as photos on a desk">
+          <div class="desk" id="desk">
+            <a class="polaroid" href="project-1.html" style="--r:-7deg;left:0%;top:2%"><img src="assets/p1/app/01-landing.jpg" alt="" style="object-position:72% 50%"><span class="cap"><small>Project 1</small>A Family of Buttons</span></a>
+            <a class="polaroid" href="project-2.html" style="--r:4deg;left:54%;top:0%"><img src="assets/p2/v3-part-bracket.jpg" alt=""><span class="cap"><small>Project 2</small>TiltTwin</span></a>
+            <a class="polaroid" href="project-3.html" style="--r:-2deg;left:26%;top:50%"><img src="assets/p3/plate.jpg" alt=""><span class="cap"><small>Project 3</small>ShareTurn</span></a>
+          </div>
+          <p class="stage-hint">Drag them around. Click one to open it.</p>
         </div>
       </div>
     </header>
@@ -354,7 +359,6 @@
     </div>
   </footer>
 
-  <script src="js/site.js?v=10"></script>
-  <script src="js/bubbles.js?v=10"></script>
+  <script src="js/site.js?v=11"></script>
 </body>
 </html>

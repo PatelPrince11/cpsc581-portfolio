@@ -715,3 +715,18 @@ pre.code code { background: none; padding: 0; }
 .hero-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 620px; margin-top: 36px; }
 .hero-shots .fig img { aspect-ratio: 3 / 4; object-fit: cover; padding: 0; }
 .hero-shots figcaption { font-size: 0.8125rem; }
+
+/* ---- Hero desk of polaroids ---- */
+.hero-stage { position: relative; height: min(600px, 72vh); margin-top: 36px; user-select: none; -webkit-user-select: none; }
+@media (min-width: 980px) { .hero-stage { margin-top: 0; } }
+@media (max-width: 979px) { .hero-stage { height: 460px; } }
+.desk { position: absolute; inset: 0; }
+.polaroid { position: absolute; width: clamp(140px, 16vw, 200px); background: #fffdf8; padding: 10px 10px 0; border-radius: 3px; box-shadow: 0 2px 3px rgba(40,30,10,.18), 0 16px 30px rgba(40,30,10,.22); touch-action: none; cursor: grab; transform: rotate(var(--r)); transition: box-shadow .2s, transform .2s; text-decoration: none; }
+.polaroid.drag { cursor: grabbing; box-shadow: 0 4px 6px rgba(40,30,10,.2), 0 30px 50px rgba(40,30,10,.3); transform: rotate(0deg) scale(1.04); transition: none; }
+.polaroid img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; pointer-events: none; background: #ddd; }
+.polaroid .cap { display: block; padding: 12px 4px 14px; font: italic 400 1.35rem/1 var(--serif); color: #2a2620; text-align: center; pointer-events: none; }
+.polaroid .cap small { display: block; font: 600 .62rem/1 system-ui, sans-serif; font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: #8a8478; margin-bottom: 6px; }
+.polaroid::before { content: ""; position: absolute; top: -11px; left: 50%; width: 68px; height: 22px; margin-left: -34px; background: rgba(233,214,150,.82); transform: rotate(-3deg); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+.polaroid:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.stage-hint { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font-size: .8125rem; color: var(--text-3); margin: 0; }
+@media (prefers-reduced-motion: reduce) { .polaroid { transition: none; } }
