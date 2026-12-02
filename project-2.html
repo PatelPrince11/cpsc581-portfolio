@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@500;600;700;800&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/style.css?v=12">
   <script>
     // Pick the theme before first paint: saved choice, else the system setting.
     (function () { var t; try { t = localStorage.getItem('theme'); } catch (e) {}
@@ -28,16 +28,28 @@
         <span class="name">Prince Patel</span> <span>· CPSC 581</span>
       </a>
       <ul>
-        <li><a href="index.html#work">Work</a></li>
         <li><a href="index.html#philosophy">Philosophy</a></li>
         <li><a href="index.html#growth">Growth</a></li>
         <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#ai">AI use</a></li>
       </ul>
+      <div class="menu-wrap">
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" aria-haspopup="true"><span class="lbl">Project 2</span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="menu" id="menu">
+          <p class="menu-label">Projects</p>
+        <a href="project-1.html"><i style="background:#4c6fe0" aria-hidden="true"></i><span><b>A Family of Buttons</b><small>Project 1 · Group of 4</small></span></a>
+        <a href="project-2.html" aria-current="page"><i style="background:#e39a4e" aria-hidden="true"></i><span><b>TiltTwin</b><small>Project 2 · Group of 3</small></span></a>
+        <a href="project-3.html"><i style="background:#2fae93" aria-hidden="true"></i><span><b>ShareTurn</b><small>Project 3 · Group of 3</small></span></a>
+          <a class="menu-all" href="index.html#work">All work →</a>
+          <div class="menu-sections"><p class="menu-label">On this site</p><a href="index.html#philosophy">Philosophy</a><a href="index.html#growth">Growth</a><a href="index.html#about">About</a><a href="index.html#ai">AI use</a></div>
+        </div>
+      </div>
       <button class="theme-toggle" type="button" aria-label="Switch theme">
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></svg>
       </button>
     </div>
+    <div class="progress" aria-hidden="true"></div>
   </nav>
 
   <main id="main">
@@ -403,7 +415,7 @@
     </div>
   </footer>
 
-  <script src="js/site.js?v=11"></script>
-  <script src="js/bubbles.js?v=11"></script>
+  <script src="js/site.js?v=12"></script>
+  <script src="js/bubbles.js?v=12"></script>
 </body>
 </html>

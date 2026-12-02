@@ -163,3 +163,28 @@
     p.addEventListener('dragstart', (e) => e.preventDefault());
   });
 })();
+
+/* Nav: projects menu and reading progress on case studies. */
+(() => {
+  const btn = document.querySelector('.menu-btn');
+  const menu = document.getElementById('menu');
+  if (btn && menu) {
+    const setOpen = (open) => { menu.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
+    btn.addEventListener('click', (e) => { e.stopPropagation(); setOpen(!menu.classList.contains('open')); });
+    document.addEventListener('click', (e) => { if (!menu.contains(e.target)) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && menu.classList.contains('open')) { setOpen(false); btn.focus(); } });
+    menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
+  }
+  const bar = document.querySelector('.progress');
+  const article = document.querySelector('.cs-layout');
+  if (bar && article) {
+    const update = () => {
+      const r = article.getBoundingClientRect();
+      const total = r.height - window.innerHeight;
+      bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, total > 0 ? -r.top / total : 0)) + ')';
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+  }
+})();
